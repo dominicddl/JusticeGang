@@ -1,0 +1,37 @@
+{
+  "name": "justice-gang",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered agentic app for geo-specific compliance detection",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "lint:fix": "pnpm -r lint:fix",
+    "format": "pnpm -r format",
+    "format:check": "pnpm -r format:check",
+    "test": "pnpm -r test",
+    "test:int": "pnpm -r test:int",
+    "clean": "pnpm -r clean && rm -rf node_modules",
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "agents:dev": "pnpm --filter agents dev",
+    "agents:build": "pnpm --filter agents build",
+    "agents:test": "pnpm --filter agents test",
+    "agents:test:int": "pnpm --filter agents test:int"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "prettier": "^3.3.0",
+    "eslint": "^9.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
