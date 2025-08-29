@@ -146,31 +146,3 @@ The system can identify compliance requirements like:
 2. **Testing**: Run `pnpm test` for unit tests
 3. **Building**: Ensure `pnpm build` passes before deployment
 4. **Linting**: Use `pnpm lint` and `pnpm format` for code quality
-
-## 🚀 Deployment
-
-Each app can be deployed independently:
-- **Frontend**: Deploy to Vercel, Netlify, or any static hosting
-- **Backend**: Deploy to Railway, Render, or any Node.js hosting platform
-
-## 📝 API Endpoints
-
-### Agents Backend (`http://localhost:8000`)
-
-- `GET /api/health` - Health check
-- `POST /api/compliance/analyze` - Analyze feature for compliance
-- `GET /api/compliance/history/:userId` - Get analysis history  
-- `GET /api/compliance/export/:userId` - Export results as CSV
-
-## 🤝 Contributing
-
-1. Install dependencies: `pnpm install`
-2. Start development: `pnpm dev`
-3. Make your changes
-4. Run tests: `pnpm test`
-5. Format code: `pnpm format`
-6. Submit a pull request
-
-## 📄 License
-
-MIT License - see LICENSE file for details
