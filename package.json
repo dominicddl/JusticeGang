@@ -26,13 +26,16 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "typescript": "^5.5.0",
+    "eslint": "^9.0.0",
     "prettier": "^3.3.0",
-    "eslint": "^9.0.0"
+    "typescript": "^5.5.0"
   },
   "packageManager": "pnpm@9.0.0",
   "engines": {
     "node": ">=18.0.0",
     "pnpm": ">=9.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.56.1"
   }
 }

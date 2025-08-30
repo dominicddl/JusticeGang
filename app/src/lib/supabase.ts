@@ -67,6 +67,8 @@ export type Database = {
           confidence_score: number | null
           related_regulations: string[] | null
           documents_uploaded: string[] | null
+          evidence: string | null
+          excerpt: string | null
           internal_terms: any | null
           analyzed_at: string | null
           analysis_version: string
