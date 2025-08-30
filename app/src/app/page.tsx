@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { authHelpers, UserProfile } from "@/lib/auth";
 import { useRouter } from "next/navigation";
-import { Octokit } from "@octokit/core";
+import { Octokit } from "octokit";
 import { supabase } from "@/lib/supabase";
 
 interface GitHubRepo {

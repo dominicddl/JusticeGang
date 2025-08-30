@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { downloadCsv, jsonToCsv } from "utils/downloadCsv";
-import { Octokit } from "@octokit/core";
+import { Octokit } from "octokit" 
 
 interface Repository {
   id: string;
