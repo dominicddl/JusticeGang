@@ -65,6 +65,8 @@ create table public.features (
   reasoning text,
   confidence_score decimal(3,2), -- 0.00 to 1.00
   related_regulations text[], -- Array of regulation names/codes
+  evidence text,
+  excerpt text,
   
   -- Supporting documents
   documents_uploaded text[], -- Array of file paths/URLs
@@ -85,6 +87,41 @@ create table public.features (
   created_at timestamp with time zone default timezone('utc'::text, now()) not null,
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
+
+-- code features
+create table public.code_features (
+  -- ids
+  id uuid default uuid_generate_v4() primary key,
+  user_id uuid not null,
+
+  -- details
+  feature_name text not null,
+  feature_description text not null,
+  category feature_category not null,
+  code text not null,
+
+  -- analysis 
+  compliance_flag compliance_flag,
+  reasoning text,
+  confidence_score decimal(3,2),
+  related_regulations text[],
+  evidence text,
+  excerpt text,
+
+  -- github details
+  github_username text not null,
+  github_repository text not null,
+  pr_name text not null,
+
+  -- anlaysis metadata
+  analyzed_at timestamp with time zone,
+  analysis_version text default '1.0',
+  llm_model_used text,
+  processing_time_ms integer,
+
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null
+)
 
 -- Compliance analysis results (detailed breakdown)
 create table public.compliance_analysis (
