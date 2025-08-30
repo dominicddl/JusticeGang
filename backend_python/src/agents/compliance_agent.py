@@ -350,7 +350,7 @@ Begin your analysis:
                 "excerpt": result["excerpt"],
                 "confidence_score": result["confidence_score"],
                 "related_regulations": result["related_regulations"],
-                "analyzed_at": time.strftime('%Y-%m-%dT%H:%M:%S+00:00'),
+                "analysed_at": time.strftime('%Y-%m-%dT%H:%M:%S+00:00'),
                 "status": "completed"
             }
 
