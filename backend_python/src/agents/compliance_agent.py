@@ -4,7 +4,7 @@ import time
 import uuid
 import logging
 from typing import Optional, List, Dict, Any
-from langchain_openai import ChatOpenAI
+from langchain.chat_models import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain.schema.output_parser import StrOutputParser
 from supabase import Client

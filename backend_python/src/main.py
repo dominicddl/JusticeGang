@@ -7,11 +7,12 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from supabase import create_client
 
-from routes import health, compliance
+from src.routes import health, compliance, github_auth
 
 # Load environment variables
-load_dotenv()
+load_dotenv("backend_python/.env")
 
 # Configure logging
 logging.basicConfig(
@@ -93,7 +94,7 @@ async def general_exception_handler(request: Request, exc: Exception):
 # Include routers
 app.include_router(health.router, prefix="/api/health", tags=["health"])
 app.include_router(compliance.router, prefix="/api/compliance", tags=["compliance"])
-
+app.include_router(github_auth.router) 
 
 # 404 handler
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
