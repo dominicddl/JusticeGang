@@ -20,6 +20,7 @@ from src.schemas.compliance import (
 )
 from src.utils.supabase import create_supabase_client
 from src.utils.document_processor import process_document
+from src.rag.rag_manager import get_rag_database
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +37,9 @@ class ComplianceAgent:
         self.llm: Optional[ChatOpenAI] = None
         self.supabase: Optional[Client] = None
         self.output_parser = StrOutputParser()
-        
+        self.rag_database = get_rag_database()
+
+
         # Initialize OpenAI LLM
         if not os.getenv("OPENAI_API_KEY"):
             logger.warning("OPENAI_API_KEY not found. ComplianceAgent will run in demo mode.")

@@ -4,13 +4,13 @@ import logging
 import hmac
 import hashlib
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, HTTPException, Request, Header, Depends, Query, BackgroundTasks
 from pydantic import BaseModel, Field
 import httpx
 
-from src.agents.code_parser_agent import CodeParserAgent, CodeLanguage, ComplianceAnalysisType
+from src.agents.code_parser_agent import ComplianceCodeAnalyzer, CodeLanguage, ComplianceAnalysisType
 from src.agents.compliance_agent import ComplianceAgent
 from src.schemas.compliance import FeatureCategory, ComplianceFlag
 from src.utils.supabase import create_supabase_client
@@ -21,15 +21,15 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 # Global agent instances (lazy initialization)
-_code_parser_agent: Optional[CodeParserAgent] = None
+_code_parser_agent: Optional[ComplianceCodeAnalyzer] = None
 _compliance_agent: Optional[ComplianceAgent] = None
 
 
-def get_code_parser_agent() -> CodeParserAgent:
+def get_code_parser_agent() -> ComplianceCodeAnalyzer:
     """Get or create the global code parser agent instance."""
     global _code_parser_agent
     if _code_parser_agent is None:
-        _code_parser_agent = CodeParserAgent()
+        _code_parser_agent = ComplianceCodeAnalyzer()
     return _code_parser_agent
 
 
@@ -243,10 +243,11 @@ async def analyse_code_feature(
         compliance_agent = get_compliance_agent()
         
         # Analyse code structure and extract compliance-relevant features
-        code_analysis = await code_parser.analyse_code_snippet(
+        code_analysis = await code_parser.analyze_code_compliance(
             code=code,
             language=language,
-            analysis_type=analysis_type
+            jurisdiction="US",
+            analysis_types=[analysis_type]
         )
         
         # Prepare feature submission for compliance analysis
@@ -265,7 +266,7 @@ async def analyse_code_feature(
         )
         
         # Run compliance analysis
-        compliance_result = await compliance_agent.analyse_feature(analysis_request)
+        compliance_result = await compliance_agent.analyze_feature(analysis_request)
         
         processing_time_ms = int((time.time() - start_time) * 1000)
         
@@ -274,9 +275,9 @@ async def analyse_code_feature(
             "user_id": user_id,
             "feature_name": feature_name,
             "feature_description": feature_description,
-            "category": category.value,
+            "category": category,
             "code": code,
-            "compliance_flag": compliance_result.compliance_flag.value,
+            "compliance_flag": compliance_result.compliance_flag,
             "reasoning": compliance_result.reasoning,
             "confidence_score": compliance_result.confidence_score,
             "related_regulations": compliance_result.related_regulations,
@@ -285,7 +286,7 @@ async def analyse_code_feature(
             "github_username": github_username,
             "github_repository": github_repository,
             "pr_name": pr_name,
-            "analysed_at": datetime.utcnow().isoformat(),
+            "analysed_at": datetime.now(timezone.utc).isoformat(),
             "analysis_version": compliance_result.analysis_version,
             "llm_model_used": compliance_result.llm_model_used,
             "processing_time_ms": processing_time_ms,
@@ -340,7 +341,7 @@ async def analyse_code(request: CodeAnalysisRequest):
             raise HTTPException(status_code=500, detail="Analysis failed")
         
         return CodeAnalysisResponse(
-            feature_id=result.get("id", "unknown"),
+            feature_id=result["id"],
             feature_name=result["feature_name"],
             compliance_flag=result["compliance_flag"],
             reasoning=result["reasoning"],

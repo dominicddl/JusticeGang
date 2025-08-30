@@ -18,7 +18,7 @@ import os
 # Add the src directory to the path
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from rag import RegulationRAGDatabase, get_rag_database, index_preset_regulations
+from .rag import get_rag_database, index_preset_regulations
 from schemas.compliance import RegulatoryFramework
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
