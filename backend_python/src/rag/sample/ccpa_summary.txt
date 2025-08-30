@@ -1,0 +1,47 @@
+California Consumer Privacy Act (CCPA) - California, US
+
+Section 1798.100: Right to Know About Personal Information Collected
+A consumer shall have the right to request that a business that collects personal information about the consumer disclose to the consumer the following:
+(a) The categories of personal information it has collected about that consumer.
+(b) The categories of sources from which the personal information is collected.
+(c) The business or commercial purpose for collecting or selling personal information.
+(d) The categories of third parties with whom the business shares personal information.
+(e) The specific pieces of personal information it has collected about that consumer.
+
+Section 1798.105: Right to Delete Personal Information
+(a) A consumer shall have the right to request that a business delete any personal information about the consumer which the business has collected from the consumer.
+(b) A business that receives a verifiable consumer request from a consumer to delete the consumer's personal information pursuant to subdivision (a) shall delete the consumer's personal information from its records and direct any service providers to delete the consumer's personal information from their records.
+
+Section 1798.110: Right to Know About Personal Information Sold or Disclosed for a Business Purpose
+A consumer shall have the right to request that a business that sells the consumer's personal information, or that discloses it for a business purpose, disclose to the consumer:
+(a) The categories of personal information that the business collected about the consumer.
+(b) The categories of personal information that the business sold about the consumer and the categories of third parties to whom the personal information was sold.
+
+Section 1798.115: Right to Opt-Out of Sale of Personal Information
+A consumer shall have the right, at any time, to direct a business that sells personal information about the consumer to third parties not to sell the consumer's personal information.
+
+Section 1798.120: Right to Non-Discrimination for the Exercise of a Consumer's Privacy Rights
+(a) A business shall not discriminate against a consumer because the consumer exercised any of the consumer's rights under this title.
+(b) Unless permitted by this title, a business shall not:
+(1) Deny goods or services to the consumer.
+(2) Charge different prices or rates for goods or services.
+(3) Provide a different level or quality of goods or services to the consumer.
+
+Section 1798.130: Notice to Consumers
+(a) A business that collects a consumer's personal information shall, at or before the point of collection, inform consumers as to:
+(1) The categories of personal information to be collected and the purposes for which the categories of personal information shall be used.
+(2) Whether that information is sold to third parties.
+
+Section 1798.140: Definitions
+For purposes of this title:
+(a) "Aggregate consumer information" means information that relates to a group or category of consumers.
+(b) "Biometric identifier" means an identifier based on an individual's physiological characteristics.
+(c) "Business" means a sole proprietorship, partnership, limited liability company, corporation, association, or other legal entity.
+(d) "Consumer" means a natural person who is a California resident.
+(e) "Personal information" means information that identifies, relates to, describes, is reasonably capable of being associated with, or could reasonably be linked, directly or indirectly, with a particular consumer or household.
+
+Section 1798.150: Personal Information Security Breaches
+(a) Any consumer whose nonencrypted and nonredacted personal information, as defined in subparagraph (A) of paragraph (1) of subdivision (d) of Section 1798.81.5, or whose email address in combination with a password or security question and answer that would permit access to the account, is subject to an unauthorized access and exfiltration, theft, or disclosure as a result of the business's violation of the duty to implement and maintain reasonable security procedures and practices appropriate to the nature of the information may institute a civil action for any of the following:
+(1) To recover damages in an amount not less than one hundred dollars ($100) and not greater than seven hundred and fifty dollars ($750) per consumer per incident or actual damages, whichever is greater.
+(2) Injunctive or declaratory relief.
+(3) Any other relief the court deems proper.

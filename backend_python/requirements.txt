@@ -17,6 +17,11 @@ pydantic-settings==2.1.0
 python-docx==1.1.0
 PyPDF2==3.0.1
 
+# Vector database and embeddings
+chromadb==0.4.22
+sentence-transformers>=2.4.0
+tiktoken>=0.7.0
+
 # Utilities
 python-dotenv==1.0.0
 uuid==1.30
