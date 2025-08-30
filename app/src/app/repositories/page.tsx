@@ -186,7 +186,7 @@ export default function RepositoriesPage() {
     const repo_data = await supabase
       .from("code_features")
       .select(
-        "feature_name, feature_description, category, compliance_flag, reasoning, confidence_score, related_regulations, evidence, excerpt, github_repository, pr_name, created_at"
+        "feature_name, feature_description, category, compliance_flag, reasoning, confidence_score, jurisdiction, related_regulations, evidence, excerpt, github_repository, pr_name, created_at"
       )
       .eq("github_repository", repo_name);
 

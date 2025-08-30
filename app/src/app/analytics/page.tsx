@@ -1,25 +1,49 @@
-"use client"
+"use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { 
-  MapPin, 
-  Bell, 
-  FileText, 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  MapPin,
+  Bell,
+  FileText,
   ExternalLink,
   BarChart3,
   TrendingUp,
-  Download
-} from "lucide-react"
+  Download,
+} from "lucide-react";
+import { downloadCsv, jsonToCsv } from "utils/downloadCsv";
+import { supabase } from "@/lib/supabase";
 
 export default function AnalyticsPage() {
+  const handleDownloadCsv = async () => {
+    const user = await supabase.auth.getUser();
+
+    const data = await supabase
+      .from("code_features")
+      .select(
+        "feature_name, feature_description, category, compliance_flag, reasoning, confidence_score, jurisdiction, related_regulations, evidence, excerpt, github_repository, pr_name, created_at"
+      )
+      .eq("user_id", user.data.user?.id);
+    if (data.data) {
+      downloadCsv(data.data, "analytics");
+    }
+  };
+
   return (
     <div className="flex-1 bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-8 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold text-gray-900">Justice Gang Dashboard</h1>
+            <h1 className="text-2xl font-bold text-gray-900">
+              Justice Gang Dashboard
+            </h1>
             <div className="flex items-center space-x-2 text-gray-600">
               <MapPin className="h-4 w-4" />
               <span>San Francisco, United States</span>
@@ -66,11 +90,13 @@ export default function AnalyticsPage() {
           <CardContent>
             <div className="text-center py-12">
               <BarChart3 className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">Analytics Coming Soon</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
+                Analytics Coming Soon
+              </h3>
               <p className="text-gray-500 mb-4">
                 Advanced analytics and reporting features are under development.
               </p>
-              <Button variant="outline">
+              <Button variant="outline" onClick={() => handleDownloadCsv()}>
                 <Download className="h-4 w-4 mr-2" />
                 Export Data
               </Button>
@@ -79,5 +105,5 @@ export default function AnalyticsPage() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

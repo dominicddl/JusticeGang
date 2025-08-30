@@ -181,7 +181,9 @@ export default function ReviewsPage() {
     const filename = review.service + "_" + review.prNumber;
     const review_data = await supabase
       .from("code_features")
-      .select("*")
+      .select(
+        "feature_name, feature_description, category, compliance_flag, reasoning, confidence_score, jurisdiction, related_regulations, evidence, excerpt, github_repository, pr_name, created_at"
+      )
       .eq("id", review.id);
     if (review_data.data) {
       downloadCsv(review_data.data, filename);
