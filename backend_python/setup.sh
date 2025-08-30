@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Justice Gang Compliance Agents - Python Backend Setup Script
+# Regeolation Compliance Agents - Python Backend Setup Script
 
-echo "🚀 Setting up Justice Gang Compliance Agents Python Backend..."
+echo "🚀 Setting up Regeolation Compliance Agents Python Backend..."
 
 # Check if Python 3.8+ is available
 python_version=$(python3 --version 2>&1 | grep -o 'Python [0-9]\+\.[0-9]\+' | grep -o '[0-9]\+\.[0-9]\+')

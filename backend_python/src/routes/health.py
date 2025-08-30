@@ -23,6 +23,6 @@ async def health_check():
     return HealthResponse(
         status="healthy",
         timestamp=datetime.utcnow().isoformat() + "Z",
-        service="justice-gang-agents",
+        service="regeolation-agents",
         version="0.1.0"
     )

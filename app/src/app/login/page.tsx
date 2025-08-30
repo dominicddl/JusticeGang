@@ -167,10 +167,10 @@ export default function LoginPage() {
           {/* Header */}
           <div className="text-center">
             <div className="h-12 w-12 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-              <span className="text-white font-bold text-xl">J</span>
+              <Shield className="h-8 w-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900">
-              Welcome to Justice Gang!
+              Welcome to Regeolation!
             </h1>
             <p className="text-gray-600">Let's complete your profile setup</p>
           </div>
@@ -274,9 +274,9 @@ export default function LoginPage() {
         {/* Header */}
         <div className="text-center">
           <div className="h-12 w-12 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-            <span className="text-white font-bold text-xl">J</span>
+            <Shield className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Justice Gang</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Regeolation</h1>
           <p className="text-gray-600">AI-Powered Compliance Guardian</p>
         </div>
 

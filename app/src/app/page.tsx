@@ -142,7 +142,7 @@ export default function Dashboard() {
       <div className="flex-1 bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-            <span className="text-white font-bold text-lg">J</span>
+            <Shield className="h-6 w-6 text-white" />
           </div>
           <p className="text-gray-600">Loading your dashboard...</p>
         </div>
@@ -161,7 +161,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <h1 className="text-2xl font-bold text-gray-900">
-              Justice Gang Dashboard
+              Regeolation Dashboard
             </h1>
             <div className="flex items-center space-x-2 text-gray-600">
               <MapPin className="h-4 w-4" />
@@ -169,21 +169,13 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="h-5 w-5" />
-              <div className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full"></div>
-            </Button>
             <div className="flex items-center space-x-3">
-              <div className="h-8 w-8 bg-gray-300 rounded-full"></div>
               <div>
-                <p className="text-sm font-medium text-gray-900">
-                  {userProfile.full_name || userProfile.email.split("@")[0]}
-                </p>
-                <p className="text-xs text-gray-500">{userProfile.email}</p>
+                <Button className="flex items-center space-x-2">
+                  <FolderGit2 className="h-4 w-4" />
+                  <span>Connect Repository</span>
+                </Button>
               </div>
-              <Button variant="ghost" size="icon">
-                <ExternalLink className="h-4 w-4" />
-              </Button>
             </div>
           </div>
         </div>
@@ -351,29 +343,6 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
-
-        {/* Quick Actions */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Quick Actions</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex space-x-4">
-              <Button className="flex items-center space-x-2">
-                <FolderGit2 className="h-4 w-4" />
-                <span>Connect Repository</span>
-              </Button>
-              <Button variant="outline" className="flex items-center space-x-2">
-                <CheckCircle className="h-4 w-4" />
-                <span>Review Pending</span>
-              </Button>
-              <Button variant="outline" className="flex items-center space-x-2">
-                <BarChart3 className="h-4 w-4" />
-                <span>View Analytics</span>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

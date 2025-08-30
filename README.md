@@ -1,4 +1,4 @@
-# Justice Gang - AI-Powered Compliance Detection
+# Regeolation - AI-Powered Compliance Detection
 
 An AI-powered agentic application that utilizes LLM capabilities to flag features that require geo-specific compliance logic, turning regulatory detection from a blind spot into a traceable, auditable output.
 
