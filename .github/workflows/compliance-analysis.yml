@@ -21,12 +21,12 @@ jobs:
       - name: Get PR information
         id: pr-info
         run: |
-          echo "pr_number=${{ github.event.pull_request.number }}" >> $GITHUB_OUTPUT
-          echo "pr_title=${{ github.event.pull_request.title }}" >> $GITHUB_OUTPUT
-          echo "pr_body=${{ github.event.pull_request.body }}" >> $GITHUB_OUTPUT
-          echo "repo_name=${{ github.repository }}" >> $GITHUB_OUTPUT
-          echo "repo_owner=${{ github.repository_owner }}" >> $GITHUB_OUTPUT
-          echo "pr_author=${{ github.event.pull_request.user.login }}" >> $GITHUB_OUTPUT
+          echo "pr_number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+          echo "pr_title=${{ github.event.pull_request.title }}" >> "$GITHUB_OUTPUT"
+          echo "pr_body=${{ github.event.pull_request.body }}" >> "$GITHUB_OUTPUT"
+          echo "repo_name=${{ github.repository }}" >> "$GITHUB_OUTPUT"
+          echo "repo_owner=${{ github.repository_owner }}" >> "$GITHUB_OUTPUT"
+          echo "pr_author=${{ github.event.pull_request.user.login }}" >> "$GITHUB_OUTPUT"
 
       - name: Get changed files
         id: changed-files
@@ -38,10 +38,10 @@ jobs:
           grep -E '\.(py|js|ts|tsx|jsx|java|cpp|cs|go|rs|php|rb)$' changed_files.txt > code_files.txt || true
           
           if [ -s code_files.txt ]; then
-            echo "has_code_changes=true" >> $GITHUB_OUTPUT
-            echo "code_files=$(cat code_files.txt | tr '\n' ',' | sed 's/,$//')" >> $GITHUB_OUTPUT
+            echo "has_code_changes=true" >> "$GITHUB_OUTPUT"
+            echo "code_files=$(cat code_files.txt | tr '\n' ',' | sed 's/,$//')" >> "$GITHUB_OUTPUT"
           else
-            echo "has_code_changes=false" >> $GITHUB_OUTPUT
+            echo "has_code_changes=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Trigger compliance analysis
