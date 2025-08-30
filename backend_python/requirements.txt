@@ -10,6 +10,7 @@ langchain-community==0.0.10
 
 # Database and data
 supabase==2.0.0
+chromadb==1.0.20
 pydantic==2.5.0
 pydantic-settings==2.1.0
 

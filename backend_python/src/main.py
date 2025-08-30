@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 from supabase import create_client
 
-from routes import health, compliance, chat, github
+from src.routes import health, compliance, chat, github
 
 # Load environment variables
 load_dotenv("backend_python/.env")
