@@ -609,7 +609,6 @@ async def github_webhook(
                 
                 logger.info(f"Auto-analyzing PR #{pr_number} in {repo_owner}/{repo_name}")
                 
-                # TODO: Implement automatic PR analysis
                 # This would require user configuration to enable auto-analysis
                 
                 return {

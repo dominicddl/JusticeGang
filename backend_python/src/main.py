@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
 
 # Create FastAPI application
 app = FastAPI(
-    title="Justice Gang Compliance Agents",
+    title="ReGeoLated Compliance Agent by Justice Gang",
     description="AI-powered compliance analysis for geo-specific regulatory requirements",
     version="0.1.0",
     lifespan=lifespan
