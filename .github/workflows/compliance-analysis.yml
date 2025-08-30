@@ -57,7 +57,7 @@ jobs:
             "pr_body": "${{ steps.pr-info.outputs.pr_body }}",
             "pr_author": "${{ steps.pr-info.outputs.pr_author }}",
             "changed_files": "${{ steps.changed-files.outputs.code_files }}",
-            "analysis_type": "COMPREHENSIVE"
+            "analysis_type": "comprehensive"
           }
           EOF
           
