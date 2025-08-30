@@ -82,13 +82,11 @@ source venv/bin/activate
 | --------------------------- | -------------------- | ------------------------ |
 | `PORT`                      | Server port          | `8000`                   |
 | `HOST`                      | Server host          | `0.0.0.0`                |
-| `ENVIRONMENT`               | Environment mode     | `development`            |
 | `ALLOWED_ORIGINS`           | CORS allowed origins | `http://localhost:3000`  |
 | `OPENAI_API_KEY`            | OpenAI API key       | Required for AI analysis |
 | `SUPABASE_URL`              | Supabase project URL | Required for database    |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service key | Required for database    |
-| `MAX_FILE_SIZE_MB`          | Max upload file size | `10`                     |
-| `MAX_FILES`                 | Max files per upload | `5`                      |
+| `HF_TOKEN`                  | HuggingFace token    | Required for AI          |
 
 ## File Upload Support
 
