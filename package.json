@@ -4,7 +4,7 @@
   "private": true,
   "description": "AI-powered agentic app for geo-specific compliance detection",
   "workspaces": [
-    "apps/*"
+    "app"
   ],
   "scripts": {
     "dev": "pnpm --parallel -r dev",
@@ -16,12 +16,13 @@
     "test": "pnpm -r test",
     "test:int": "pnpm -r test:int",
     "clean": "pnpm -r clean && rm -rf node_modules",
-    "web:dev": "pnpm --filter web dev",
-    "web:build": "pnpm --filter web build",
-    "agents:dev": "pnpm --filter agents dev",
-    "agents:build": "pnpm --filter agents build",
-    "agents:test": "pnpm --filter agents test",
-    "agents:test:int": "pnpm --filter agents test:int"
+    "app:dev": "pnpm --filter app dev",
+    "app:build": "pnpm --filter app build",
+    "app:start": "pnpm --filter app start",
+    "app:lint": "pnpm --filter app lint",
+    "backend:dev": "cd backend_python && python3 run.py",
+    "backend:test": "cd backend_python && python3 -m pytest",
+    "test:openai": "cd backend_python && python3 test_openai.py"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
