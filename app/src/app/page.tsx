@@ -24,9 +24,25 @@ import {
   BarChart3,
   Plus,
   ExternalLink,
+  Github,
+  X,
 } from "lucide-react";
 import { authHelpers, UserProfile } from "@/lib/auth";
 import { useRouter } from "next/navigation";
+import { Octokit } from "@octokit/core";
+import { supabase } from "@/lib/supabase";
+
+interface GitHubRepo {
+  id: number;
+  node_id: string;
+  name: string;
+  full_name: string;
+  description: string | null;
+  private: boolean;
+  html_url: string;
+  updated_at: string | null;
+  language: string | null;
+}
 
 interface ComplianceReview {
   id: string;
@@ -109,6 +125,8 @@ export default function Dashboard() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [lastScan] = useState("2 minutes ago");
   const [isLoading, setIsLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [githubRepos, setGithubRepos] = useState<GitHubRepo[]>([]);
   const router = useRouter();
 
   useEffect(() => {
@@ -153,6 +171,96 @@ export default function Dashboard() {
   if (!userProfile) {
     return null; // Will redirect to login
   }
+
+  const handleAddRepository = async () => {
+    setIsLoading(true);
+    setIsModalOpen(true);
+
+    try {
+      const session = await supabase.auth.getSession();
+      if (session.data.session) {
+        const ghToken = session.data.session.provider_token;
+
+        const octokit = new Octokit({ auth: ghToken });
+        const { data: repos } = await octokit.request("GET /user/repos", {
+          per_page: 100,
+          affiliation: "owner,collaborator,organization_member",
+          sort: "updated",
+        });
+
+        if (repos) {
+          setGithubRepos(repos);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching GitHub repositories:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSelectRepository = async (repo: GitHubRepo) => {
+    try {
+      const user = await supabase.auth.getUser();
+      if (!user.data.user) {
+        console.error("No user found");
+        return;
+      }
+
+      // Check if repository already exists
+      const { data: existingRepo } = await supabase
+        .from("repositories")
+        .select("*")
+        .eq("user_id", user.data.user.id)
+        .eq("name", repo.name)
+        .single();
+
+      if (existingRepo) {
+        console.log("Repository already exists");
+        setIsModalOpen(false);
+        router.push("/repositories");
+        return;
+      }
+
+      // Add repository to Supabase
+      const { data, error } = await supabase
+        .from("repositories")
+        .insert([
+          {
+            user_id: user.data.user.id,
+            name: repo.name,
+          },
+        ])
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Error adding repository:", error);
+        return;
+      }
+
+      // Add to local state
+      const newRepo: GitHubRepo = {
+        id: data.id,
+        node_id: data.node_id,
+        name: data.name,
+        full_name: data.full_name,
+        description: data.description,
+        private: data.private,
+        html_url: data.html_url,
+        updated_at: data.updated_at,
+        language: data.language,
+      };
+
+      setGithubRepos((prev) => [...prev, newRepo]);
+      setIsModalOpen(false);
+
+      // Refresh the page to show the new repository
+      router.push("/repositories");
+    } catch (error) {
+      console.error("Error selecting repository:", error);
+    }
+  };
 
   return (
     <div className="flex-1 bg-gray-50">
@@ -351,6 +459,80 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+        {/* Repository Selection Modal */}
+        {isModalOpen && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-4xl max-h-[80vh] overflow-hidden">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-semibold">
+                  Select Repository to Add
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsModalOpen(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+
+              {isLoading ? (
+                <div className="flex items-center justify-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                  <span className="ml-2">Loading repositories...</span>
+                </div>
+              ) : (
+                <div className="space-y-3 max-h-[60vh] overflow-y-auto">
+                  {githubRepos.map((repo) => (
+                    <div
+                      key={repo.id}
+                      className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer"
+                      onClick={() => handleSelectRepository(repo)}
+                    >
+                      <div className="flex items-center space-x-3">
+                        <Github className="h-6 w-6 text-gray-600" />
+                        <div>
+                          <h3 className="font-medium text-gray-900">
+                            {repo.name}
+                          </h3>
+                          <p className="text-sm text-gray-500">
+                            {repo.full_name}
+                          </p>
+                          {repo.description && (
+                            <p className="text-sm text-gray-600 mt-1">
+                              {repo.description}
+                            </p>
+                          )}
+                          <div className="flex items-center space-x-2 mt-2">
+                            {repo.language && (
+                              <Badge variant="outline" className="text-xs">
+                                {repo.language}
+                              </Badge>
+                            )}
+                            {repo.private && (
+                              <Badge variant="outline" className="text-xs">
+                                Private
+                              </Badge>
+                            )}
+                            <span className="text-xs text-gray-500">
+                              Updated:{" "}
+                              {repo.updated_at
+                                ? new Date(repo.updated_at).toLocaleDateString()
+                                : "Unknown"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline">
+                        Add Repository
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Quick Actions */}
         <Card>
@@ -359,7 +541,10 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="flex space-x-4">
-              <Button className="flex items-center space-x-2">
+              <Button
+                className="flex items-center space-x-2"
+                onClick={handleAddRepository}
+              >
                 <FolderGit2 className="h-4 w-4" />
                 <span>Connect Repository</span>
               </Button>
