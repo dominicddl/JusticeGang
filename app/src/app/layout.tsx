@@ -7,7 +7,7 @@ import { Navigation } from "@/components/Navigation";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Justice Gang - AI-Powered Compliance Guardian",
+  title: "Regeolation - AI-Powered Compliance Guardian",
   description:
     "Automated AI-powered code reviewer for geo-specific compliance logic",
 };

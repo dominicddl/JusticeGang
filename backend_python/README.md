@@ -1,4 +1,4 @@
-# Justice Gang Compliance Agents - Python Backend
+# Regeolation Compliance Agents - Python Backend
 
 AI-powered compliance analysis backend converted from TypeScript to Python using FastAPI and LangChain.
 

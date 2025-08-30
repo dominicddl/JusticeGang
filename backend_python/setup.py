@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Setup script for Justice Gang Compliance Agents backend.
+Setup script for Regeolation Compliance Agents backend.
 """
 
 from setuptools import setup, find_packages
@@ -12,9 +12,9 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
     requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
 
 setup(
-    name="justice-gang-agents",
+    name="regeolation-agents",
     version="0.1.0",
-    author="Justice Gang",
+    author="Regeolation",
     description="AI-powered compliance analysis for geo-specific regulatory requirements",
     long_description=long_description,
     long_description_content_type="text/markdown",
@@ -34,7 +34,7 @@ setup(
     install_requires=requirements,
     entry_points={
         "console_scripts": [
-            "justice-gang=src.main:main",
+            "regeolation=src.main:main",
         ],
     },
 )

@@ -42,7 +42,7 @@ export default function AnalyticsPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <h1 className="text-2xl font-bold text-gray-900">
-              Justice Gang Dashboard
+              Regeolation Dashboard
             </h1>
             <div className="flex items-center space-x-2 text-gray-600">
               <MapPin className="h-4 w-4" />
@@ -50,19 +50,8 @@ export default function AnalyticsPage() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="h-5 w-5" />
-              <div className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full"></div>
-            </Button>
             <div className="flex items-center space-x-3">
-              <div className="h-8 w-8 bg-gray-300 rounded-full"></div>
-              <div>
-                <p className="text-sm font-medium text-gray-900">Alex Chen</p>
-                <p className="text-xs text-gray-500">test@test</p>
-              </div>
-              <Button variant="ghost" size="icon">
-                <ExternalLink className="h-4 w-4" />
-              </Button>
+              <div></div>
             </div>
           </div>
         </div>

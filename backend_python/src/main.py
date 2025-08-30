@@ -32,15 +32,15 @@ async def lifespan(app: FastAPI):
     Application lifespan manager for startup and shutdown events.
     """
     # Startup
-    logger.info("🚀 Justice Gang Agents server starting up...")
+    logger.info("🚀 Regeolation Agents server starting up...")
     yield
     # Shutdown
-    logger.info("👋 Justice Gang Agents server shutting down...")
+    logger.info("👋 Regeolation Agents server shutting down...")
 
 
 # Create FastAPI application
 app = FastAPI(
-    title="ReGeoLated Compliance Agent by Justice Gang",
+    title="ReGeoLated Compliance Agent by Regeolation",
     description="AI-powered compliance analysis for geo-specific regulatory requirements",
     version="0.1.0",
     lifespan=lifespan
@@ -113,7 +113,7 @@ if __name__ == "__main__":
     port = int(os.getenv("PORT", "8000"))
     host = os.getenv("HOST", "0.0.0.0")
     
-    logger.info(f"🚀 Justice Gang Agents server starting on {host}:{port}")
+    logger.info(f"🚀 Regeolation Agents server starting on {host}:{port}")
     logger.info(f"📊 Health check: http://{host}:{port}/api/health")
     logger.info(f"🛡️  Compliance API: http://{host}:{port}/api/compliance")
     logger.info(f"💬 Chat API: http://{host}:{port}/api/chat")

@@ -1,4 +1,4 @@
-name: Justice Gang Compliance Analysis
+name: Regeolation Compliance Analysis
 
 on:
   pull_request:
@@ -47,13 +47,13 @@ jobs:
       - name: Trigger compliance analysis
         if: steps.changed-files.outputs.has_code_changes == 'true'
         env:
-          JUSTICE_GANG_API_URL: ${{ secrets.JUSTICE_GANG_API_URL || 'https://your-backend-url.com' }}
-          JUSTICE_GANG_API_KEY: ${{ secrets.JUSTICE_GANG_API_KEY }}
+          REGEOLATION_API_URL: ${{ secrets.REGEOLATION_API_URL || 'https://your-backend-url.com' }}
+          REGEOLATION_API_KEY: ${{ secrets.REGEOLATION_API_KEY }}
         run: |
           # Prepare payload for the backend
           cat > payload.json << EOF
           {
-            "user_id": "${{ secrets.JUSTICE_GANG_USER_ID || 'github-action-user' }}",
+            "user_id": "${{ secrets.REGEOLATION_USER_ID || 'github-action-user' }}",
             "github_username": "${{ steps.pr-info.outputs.repo_owner }}",
             "github_repository": "${{ github.event.repository.name }}",
             "pr_number": ${{ steps.pr-info.outputs.pr_number }},
@@ -68,9 +68,9 @@ jobs:
           # Call the backend API
           response=$(curl -s -w "%{http_code}" -X POST \
             -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $JUSTICE_GANG_API_KEY" \
+            -H "Authorization: Bearer $REGEOLATION_API_KEY" \
             -d @payload.json \
-            "$JUSTICE_GANG_API_URL/api/github/analyse-pr")
+            "$REGEOLATION_API_URL/api/github/analyse-pr")
           
           http_code="${response: -3}"
           response_body="${response%???}"
@@ -81,7 +81,7 @@ jobs:
           if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 202 ]; then
             echo "✅ Compliance analysis started successfully"
             echo "Response: $response_body"
-            echo "::notice::Compliance analysis has been triggered for this PR. Results will be available in the Justice Gang dashboard."
+            echo "::notice::Compliance analysis has been triggered for this PR. Results will be available in the Regeolation dashboard."
           else
             echo "❌ Failed to trigger compliance analysis"
             echo "::error::Failed to start compliance analysis. HTTP $http_code: $response_body"
@@ -96,7 +96,7 @@ jobs:
           script: |
             const { owner, repo, number } = context.issue;
             
-            const comment = `## 🛡️ Justice Gang Compliance Analysis
+            const comment = `## 🛡️ Regeolation Compliance Analysis
             
             Your pull request has been submitted for geo-specific compliance analysis.
             
@@ -105,7 +105,7 @@ jobs:
             - **Files analyzed**: ${{ steps.changed-files.outputs.code_files }}
             - **Status**: Analysis in progress...
             
-            📊 **View Results**: Check the [Justice Gang Dashboard](${process.env.JUSTICE_GANG_DASHBOARD_URL || 'http://localhost:3000/reviews'}) for detailed compliance results.
+            📊 **View Results**: Check the [Regeolation Dashboard](${process.env.REGEOLATION_DASHBOARD_URL || 'http://localhost:3000/reviews'}) for detailed compliance results.
             
             ⏱️ Analysis typically completes within 2-5 minutes.`;
             

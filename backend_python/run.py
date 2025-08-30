@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Startup script for Justice Gang Compliance Agents backend.
+Startup script for Regeolation Compliance Agents backend.
 """
 
 import os
@@ -20,7 +20,7 @@ if __name__ == "__main__":
     reload = os.getenv("ENVIRONMENT", "development") == "development"
     log_level = os.getenv("LOG_LEVEL", "info").lower()
     
-    print(f"🚀 Starting Justice Gang Agents server on {host}:{port}")
+    print(f"🚀 Starting Regeolation Agents server on {host}:{port}")
     print(f"📊 Health check: http://{host}:{port}/api/health")
     print(f"🛡️  Compliance API: http://{host}:{port}/api/compliance")
     print(f"📚 API Docs: http://{host}:{port}/docs")

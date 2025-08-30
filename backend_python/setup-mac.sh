@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Justice Gang Compliance Agents - Mac Setup Script
+# Regeolation Compliance Agents - Mac Setup Script
 
-echo "🍎 Setting up Justice Gang Compliance Agents for macOS..."
+echo "🍎 Setting up Regeolation Compliance Agents for macOS..."
 
 # Check if we're on macOS
 if [[ "$OSTYPE" != "darwin"* ]]; then

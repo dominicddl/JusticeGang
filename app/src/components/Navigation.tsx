@@ -99,11 +99,11 @@ export function Navigation() {
         <div className="flex h-16 items-center px-6 border-b border-gray-200">
           <div className="flex items-center space-x-3">
             <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">J</span>
+              <Shield className="h-6 w-6 text-white" />
             </div>
             <div>
               <h1 className="text-lg font-semibold text-gray-900">
-                Justice Gang
+                Regeolation
               </h1>
               <p className="text-sm text-gray-500">Loading...</p>
             </div>
@@ -123,11 +123,11 @@ export function Navigation() {
       <div className="flex h-16 items-center px-6 border-b border-gray-200">
         <div className="flex items-center space-x-3">
           <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">J</span>
+            <Shield className="h-6 w-6 text-white" />
           </div>
           <div>
             <h1 className="text-lg font-semibold text-gray-900">
-              Justice Gang
+              Regeolation
             </h1>
             <p className="text-sm text-gray-500">Compliance Guardian</p>
           </div>
@@ -140,7 +140,7 @@ export function Navigation() {
           <div className="h-8 w-8 bg-gray-800 rounded-full flex items-center justify-center">
             <span className="text-white text-sm">
               {userProfile.jurisdiction}
-            </span>
+          </span>
           </div>
           <div className="flex-1">
             <p className="text-sm font-medium text-gray-900">
@@ -189,7 +189,7 @@ export function Navigation() {
           <Button size="sm" variant="outline" className="w-full">
             <BookOpen className="h-3 w-3 mr-2" />
             View Documentation
-          </Button>
+              </Button>
         </div>
       </div>
 
@@ -218,7 +218,7 @@ export function Navigation() {
               onClick={loadUserProfile}
             >
               <RefreshCw className="h-4 w-4" />
-            </Button>
+              </Button>
             <Button
               size="sm"
               variant="ghost"
@@ -226,7 +226,7 @@ export function Navigation() {
               onClick={handleSignOut}
             >
               <LogOut className="h-4 w-4" />
-            </Button>
+              </Button>
           </div>
         </div>
       </div>

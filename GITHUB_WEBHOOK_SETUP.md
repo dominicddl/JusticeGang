@@ -39,14 +39,14 @@ This guide will help you set up GitHub webhooks to automatically trigger complia
 
    Add these secrets:
    ```
-   JUSTICE_GANG_API_URL=https://your-backend-domain.com
-   JUSTICE_GANG_API_KEY=your_api_key_here
-   JUSTICE_GANG_USER_ID=your_user_uuid_here
+   REGEOLATION_API_URL=https://your-backend-domain.com
+   REGEOLATION_API_KEY=your_api_key_here
+   REGEOLATION_USER_ID=your_user_uuid_here
    ```
 
    For local testing:
    ```
-   JUSTICE_GANG_API_URL=http://your-ngrok-url.ngrok.io
+   REGEOLATION_API_URL=http://your-ngrok-url.ngrok.io
    ```
 
 #### Option B: Direct Webhook (Alternative)
@@ -84,7 +84,7 @@ For testing locally, you'll need to expose your local backend to the internet:
 
 4. **Update GitHub secrets** with your ngrok URL:
    ```
-   JUSTICE_GANG_API_URL=https://your-random-id.ngrok.io
+   REGEOLATION_API_URL=https://your-random-id.ngrok.io
    ```
 
 ## 🔄 How It Works
