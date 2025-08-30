@@ -139,7 +139,7 @@ placeholder-id,Sample Feature,required,Sample reasoning,0.95,"GDPR,CCPA",2024-01
     res.send(csvContent);
 
   } catch (error) {
-    console.error('Export error:', error);
+    console.log('Export error:', error);
     res.status(500).json({
       error: 'Export failed',
       message: error instanceof Error ? error.message : 'Unknown error occurred'

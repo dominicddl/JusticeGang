@@ -144,3 +144,9 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# venv
+venv/
+env/
+
+__pycache__/
