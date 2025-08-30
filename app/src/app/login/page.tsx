@@ -102,7 +102,7 @@ export default function LoginPage() {
         provider: "github",
         options: {
           redirectTo: `${window.location.origin}/login`,
-          scopes: "user:email",
+          scopes: "user:email read:org repo",
         },
       });
 
