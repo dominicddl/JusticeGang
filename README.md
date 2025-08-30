@@ -23,7 +23,7 @@ This monorepo contains two main applications:
 1. **Clone and install dependencies:**
 
 ```bash
-git clone https://github.com/dominicddl/JusticeGang
+git clone https://github.com/dominicddl/Regeolation
 ```
 
 Follow the specific readme for specifics on how to set up each component.
