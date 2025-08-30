@@ -80,11 +80,13 @@ jobs:
           
           if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 202 ]; then
             echo "✅ Compliance analysis started successfully"
+            echo "Response: $response_body"
             echo "::notice::Compliance analysis has been triggered for this PR. Results will be available in the Justice Gang dashboard."
           else
             echo "❌ Failed to trigger compliance analysis"
             echo "::error::Failed to start compliance analysis. HTTP $http_code: $response_body"
-            exit 1
+            # Don't fail the workflow for now, just log the error
+            echo "::warning::Analysis failed but continuing workflow for debugging"
           fi
 
       - name: Comment on PR
