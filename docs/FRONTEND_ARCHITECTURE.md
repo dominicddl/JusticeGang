@@ -1,8 +1,8 @@
-# Justice Gang Frontend Architecture & Analytics Platform
+# Regeolation Frontend Architecture & Analytics Platform
 
 ## 🎯 Executive Overview
 
-The Justice Gang frontend represents a cutting-edge, enterprise-grade compliance analytics platform built on Next.js 15, designed to transform regulatory compliance from a reactive burden into a proactive, intelligent system. This sophisticated web application leverages modern React patterns, advanced state management, and real-time analytics to provide unparalleled visibility into geo-specific compliance requirements.
+Regeolation's frontend represents a cutting-edge, enterprise-grade compliance analytics platform built on Next.js 15, designed to transform regulatory compliance from a reactive burden into a proactive, intelligent system. This sophisticated web application leverages modern React patterns, advanced state management, and real-time analytics to provide unparalleled visibility into geo-specific compliance requirements.
 
 ## 🏗️ Architectural Foundation
 
