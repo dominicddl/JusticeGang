@@ -36,6 +36,7 @@
     "pnpm": ">=9.0.0"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.56.1"
+    "@supabase/supabase-js": "^2.56.1",
+    "octokit": "^5.0.3"
   }
 }
