@@ -20,8 +20,8 @@
     "app:build": "pnpm --filter app build",
     "app:start": "pnpm --filter app start",
     "app:lint": "pnpm --filter app lint",
-    "backend:dev": "cd backend_python && python3 run.py",
-    "backend:test": "cd backend_python && python3 -m pytest",
+    "backend:dev": "cd backend_python && venv/bin/python run.py",
+    "backend:test": "cd backend_python && venv/bin/python -m pytest",
     "test:openai": "cd backend_python && python3 test_openai.py"
   },
   "devDependencies": {
