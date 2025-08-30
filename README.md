@@ -23,18 +23,21 @@ This monorepo contains two main applications:
 1. **Clone and install dependencies:**
 
 ```bash
-git clone <your-repo-url>
-cd JusticeGang
-pnpm install
+git clone https://github.com/dominicddl/JusticeGang
 ```
+
+Follow the specific readme for specifics on how to set up each component.
+
+- [Frontend Readme](app/README.md)
+- [Backend Readme](backend-python/README.md)
 
 2. **Set up environment variables:**
 
 Copy the example files and add your credentials:
 
 ```bash
-cp apps/web/env.example apps/web/.env.local
-cp apps/agents/env.example apps/agents/.env
+cp app/env.example app/.env.local
+cp backend-python/env.example backend-python/.env
 ```
 
 Add your actual credentials to the `.env` files:
@@ -46,33 +49,25 @@ Add your actual credentials to the `.env` files:
 
 Copy and paste the contents of `supabase-schema.sql` into your Supabase SQL Editor to create the database schema.
 
+Do also enable the github OAuth on the developer page and key in the credentials to your supabase authentication.
+
 ### Development
 
-Start both applications in development mode:
+Start both the frontend and backend individually
 
 ```bash
-pnpm dev
-```
+# Web frontend (Run from app/) (http://localhost:3000)
+pnpm run dev
 
-Or start them individually:
-
-```bash
-# Web frontend (http://localhost:3000)
-pnpm web:dev
-
-# Agents backend (http://localhost:8000)
-pnpm agents:dev
+# Agentic backend (Run from backend-python) (http://localhost:8000)
+python run.py
 ```
 
 ### Building for Production
 
 ```bash
-# Build all apps
-pnpm build
-
 # Build individually
 pnpm web:build
-pnpm agents:build
 ```
 
 ## 🔧 Technology Stack

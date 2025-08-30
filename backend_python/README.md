@@ -18,6 +18,12 @@ AI-powered compliance analysis backend converted from TypeScript to Python using
 **Prerequisties**
 Before you start, ensure you have `python3.11.5` installed. Any later version will not work.
 
+Clone the repo if you have not already.
+
+```
+git clone https://github.com/dominicddl/JusticeGang
+```
+
 Ensure that you are working with a virtual environment, or have a conda environment set up. If not, please create one in the backend folder using the following command
 
 ```bash
