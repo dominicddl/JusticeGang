@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Card,
   CardContent,
@@ -23,8 +23,10 @@ import {
   CheckCircle,
   XCircle,
   Clock,
+  Download,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { downloadCsv, jsonToCsv } from "utils/downloadCsv";
 
 interface Repository {
   id: string;
@@ -133,31 +135,65 @@ const getStatusText = (status: Repository["status"]) => {
 export default function RepositoriesPage() {
   const [userLocation] = useState("San Francisco, United States");
   const [searchQuery, setSearchQuery] = useState("");
-  const [repositories, setRepositories] = useState<Repository[]>([]);
+  const [repositories, setRepositories] =
+    useState<Repository[]>(mockRepositories);
+  const [filteredRepositories, setFilteredRepositories] =
+    useState<Repository[]>(repositories);
 
   useEffect(() => {
     async function fetchRepositories() {
       const user = await supabase.auth.getUser();
 
       const repositories = await supabase
-        .from("code_features")
+        .from("repositories")
         .select("*")
         .eq("user_id", user.data.user?.id);
-      console.log(repositories.data);
+      console.log(user.data.user?.id);
+      console.log(repositories);
       if (repositories.data) {
-        setRepositories(repositories.data);
+        const newRepos: Repository[] = [];
+        for (const repository of repositories.data) {
+          newRepos.push({
+            id: repository.id,
+            name: repository.name,
+            fullName: "dominicddl/" + repository.name,
+            lastScan: "2025-08-31",
+            status: "needs_review",
+            prs: 9,
+            issues: 2,
+            isConnected: true,
+          });
+        }
+        setRepositories([...newRepos, ...mockRepositories]);
         console.log(repositories.data);
       }
     }
     fetchRepositories();
   }, []);
 
-  const filteredRepositories = mockRepositories.filter(
-    (repo) =>
-      repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      repo.fullName.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  useEffect(() => {
+    setFilteredRepositories(
+      repositories.filter(
+        (repo) =>
+          repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          repo.fullName.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    );
+  }, [repositories, searchQuery]);
+  console.log(filteredRepositories);
+  const handleDownloadCsv = async (repository: Repository) => {
+    const repo_name = repository.name;
+    const repo_data = await supabase
+      .from("code_features")
+      .select(
+        "feature_name, feature_description, category, compliance_flag, reasoning, confidence_score, related_regulations, evidence, excerpt, github_repository, pr_name, created_at"
+      )
+      .eq("github_repository", repo_name);
 
+    if (repo_data.data) {
+      downloadCsv(repo_data.data, repo_name);
+    }
+  };
   return (
     <div className="flex-1 bg-gray-50">
       {/* Header */}
@@ -219,7 +255,7 @@ export default function RepositoriesPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {filteredRepositories.map((repo) => (
+              {filteredRepositories.map((repo: Repository) => (
                 <div
                   key={repo.id}
                   className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
@@ -251,6 +287,12 @@ export default function RepositoriesPage() {
                           {getStatusIcon(repo.status)}
                           {getStatusText(repo.status)}
                         </Badge>
+                        <Button
+                          variant="ghost"
+                          onClick={() => handleDownloadCsv(repo)}
+                        >
+                          <Download className="h-4 w-4" />
+                        </Button>
                         <Button variant="ghost" size="icon">
                           <Settings className="h-4 w-4" />
                         </Button>
