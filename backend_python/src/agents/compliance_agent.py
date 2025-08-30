@@ -216,6 +216,8 @@ Respond with a JSON object containing:
   "confidence_score": 0.0-1.0,
   "related_regulations": ["regulation1", "regulation2"],
   "feature_id": "generated-uuid"
+  "evidence": "Evidence from the feature that supports the analysis"
+  "excerpt": "Excerpts from the given regulations that support the analysis"
 }}
 
 ## Examples
@@ -233,7 +235,7 @@ Begin your analysis:
             jargon=self._format_jargon(context.jargon_dictionary),
             feature_name=context.feature_details.feature_name,
             feature_description=context.feature_details.feature_description,
-            category=context.feature_details.category.value,
+            category=context.feature_details.category,
             documents="\n\n---\n\n".join(context.document_contents or []) or "No documents provided"
         )
 
@@ -248,7 +250,7 @@ Begin your analysis:
             "jargon": self._format_jargon(context.jargon_dictionary),
             "feature_name": context.feature_details.feature_name,
             "feature_description": context.feature_details.feature_description,
-            "category": context.feature_details.category.value,
+            "category": context.feature_details.category,
             "documents": "\n\n---\n\n".join(context.document_contents or []) or "No documents provided"
         })
         
@@ -270,7 +272,9 @@ Begin your analysis:
                 "compliance_flag": ComplianceFlag(result["compliance_flag"]),
                 "reasoning": result["reasoning"],
                 "confidence_score": result.get("confidence_score", 0.5),
-                "related_regulations": result.get("related_regulations", [])
+                "related_regulations": result.get("related_regulations", []),
+                "evidence": result.get("evidence", ""),
+                "excerpt": result.get("excerpt", "")
             }
 
         except Exception as e:
@@ -283,7 +287,9 @@ Begin your analysis:
                 "compliance_flag": ComplianceFlag.NEEDS_REVIEW,
                 "reasoning": "Analysis could not be completed automatically. Manual review required.",
                 "confidence_score": 0.0,
-                "related_regulations": []
+                "related_regulations": [],
+                "evidence": "",
+                "excerpt": ""
             }
 
     def _format_frameworks(self, frameworks: List[RegulatoryFramework]) -> str:
@@ -302,8 +308,8 @@ Begin your analysis:
             return "No internal jargon terms available."
         
         return "\n".join([
-            f"- {term.term}: {term.definition}"
-            f"{f' (e.g., {', '.join(term.examples)})' if term.examples else ''}"
+            f"- {term.term}: {term.definition}" +
+            (f" (e.g., {', '.join(term.examples)})" if term.examples else "")
             for term in jargon
         ])
 
@@ -334,12 +340,14 @@ Begin your analysis:
                 "user_id": user_id,
                 "feature_name": feature_details.feature_name,
                 "feature_description": feature_details.feature_description,
-                "category": feature_details.category.value,
-                "compliance_flag": result["compliance_flag"].value,
+                "category": feature_details.category,
+                "compliance_flag": result["compliance_flag"],
                 "reasoning": result["reasoning"],
+                "evidence": result["evidence"],
+                "excerpt": result["excerpt"],
                 "confidence_score": result["confidence_score"],
                 "related_regulations": result["related_regulations"],
-                "analyzed_at": time.strftime('%Y-%m-%dT%H:%M:%S.%fZ'),
+                "analyzed_at": time.strftime('%Y-%m-%dT%H:%M:%S+00:00'),
                 "status": "completed"
             }
 
