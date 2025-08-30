@@ -1,0 +1,116 @@
+name: Justice Gang Compliance Analysis
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  compliance-analysis:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Fetch full history for better analysis
+
+      - name: Get PR information
+        id: pr-info
+        run: |
+          echo "pr_number=${{ github.event.pull_request.number }}" >> $GITHUB_OUTPUT
+          echo "pr_title=${{ github.event.pull_request.title }}" >> $GITHUB_OUTPUT
+          echo "pr_body=${{ github.event.pull_request.body }}" >> $GITHUB_OUTPUT
+          echo "repo_name=${{ github.repository }}" >> $GITHUB_OUTPUT
+          echo "repo_owner=${{ github.repository_owner }}" >> $GITHUB_OUTPUT
+          echo "pr_author=${{ github.event.pull_request.user.login }}" >> $GITHUB_OUTPUT
+
+      - name: Get changed files
+        id: changed-files
+        run: |
+          # Get list of changed files
+          git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} > changed_files.txt
+          
+          # Filter for code files only
+          grep -E '\.(py|js|ts|tsx|jsx|java|cpp|cs|go|rs|php|rb)$' changed_files.txt > code_files.txt || true
+          
+          if [ -s code_files.txt ]; then
+            echo "has_code_changes=true" >> $GITHUB_OUTPUT
+            echo "code_files=$(cat code_files.txt | tr '\n' ',' | sed 's/,$//')" >> $GITHUB_OUTPUT
+          else
+            echo "has_code_changes=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Trigger compliance analysis
+        if: steps.changed-files.outputs.has_code_changes == 'true'
+        env:
+          JUSTICE_GANG_API_URL: ${{ secrets.JUSTICE_GANG_API_URL || 'https://your-backend-url.com' }}
+          JUSTICE_GANG_API_KEY: ${{ secrets.JUSTICE_GANG_API_KEY }}
+        run: |
+          # Prepare payload for the backend
+          cat > payload.json << EOF
+          {
+            "user_id": "${{ secrets.JUSTICE_GANG_USER_ID || 'github-action-user' }}",
+            "github_username": "${{ steps.pr-info.outputs.repo_owner }}",
+            "github_repository": "${{ github.event.repository.name }}",
+            "pr_number": ${{ steps.pr-info.outputs.pr_number }},
+            "pr_title": "${{ steps.pr-info.outputs.pr_title }}",
+            "pr_body": "${{ steps.pr-info.outputs.pr_body }}",
+            "pr_author": "${{ steps.pr-info.outputs.pr_author }}",
+            "changed_files": "${{ steps.changed-files.outputs.code_files }}",
+            "analysis_type": "COMPREHENSIVE"
+          }
+          EOF
+          
+          # Call the backend API
+          response=$(curl -s -w "%{http_code}" -X POST \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $JUSTICE_GANG_API_KEY" \
+            -d @payload.json \
+            "$JUSTICE_GANG_API_URL/api/github/analyse-pr")
+          
+          http_code="${response: -3}"
+          response_body="${response%???}"
+          
+          echo "HTTP Status: $http_code"
+          echo "Response: $response_body"
+          
+          if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 202 ]; then
+            echo "✅ Compliance analysis started successfully"
+            echo "::notice::Compliance analysis has been triggered for this PR. Results will be available in the Justice Gang dashboard."
+          else
+            echo "❌ Failed to trigger compliance analysis"
+            echo "::error::Failed to start compliance analysis. HTTP $http_code: $response_body"
+            exit 1
+          fi
+
+      - name: Comment on PR
+        if: steps.changed-files.outputs.has_code_changes == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo, number } = context.issue;
+            
+            const comment = `## 🛡️ Justice Gang Compliance Analysis
+            
+            Your pull request has been submitted for geo-specific compliance analysis.
+            
+            **Analysis Details:**
+            - **PR**: #${{ steps.pr-info.outputs.pr_number }}
+            - **Files analyzed**: ${{ steps.changed-files.outputs.code_files }}
+            - **Status**: Analysis in progress...
+            
+            📊 **View Results**: Check the [Justice Gang Dashboard](${process.env.JUSTICE_GANG_DASHBOARD_URL || 'http://localhost:3000/reviews'}) for detailed compliance results.
+            
+            ⏱️ Analysis typically completes within 2-5 minutes.`;
+            
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: number,
+              body: comment
+            });
+
+      - name: No code changes
+        if: steps.changed-files.outputs.has_code_changes == 'false'
+        run: |
+          echo "::notice::No code files changed in this PR. Skipping compliance analysis."
