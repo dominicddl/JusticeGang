@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   title: "Regeolation - AI-Powered Compliance Guardian",
   description:
     "Automated AI-powered code reviewer for geo-specific compliance logic",
+  icons: {
+    icon: "/favicon.ico", // ✅ not "public/favicon.ico"
+    shortcut: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({

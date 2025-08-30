@@ -5,7 +5,7 @@ AI-powered compliance analysis backend converted from TypeScript to Python using
 ## Features
 
 - **FastAPI** web framework with automatic OpenAPI documentation
-- **LangChain** integration for AI-powered compliance analysis  
+- **LangChain** integration for AI-powered compliance analysis
 - **OpenAI GPT-4** for intelligent regulatory assessment
 - **Supabase** database integration
 - **File upload support** for documents (PDF, DOCX, TXT, MD)
@@ -15,18 +15,42 @@ AI-powered compliance analysis backend converted from TypeScript to Python using
 
 ## Quick Start
 
+**Prerequisties**
+Before you start, ensure you have `python3.11.5` installed. Any later version will not work.
+
+Clone the repo if you have not already.
+
+```
+git clone https://github.com/dominicddl/JusticeGang
+```
+
+Ensure that you are working with a virtual environment, or have a conda environment set up. If not, please create one in the backend folder using the following command
+
+```bash
+python -m venv venv
+```
+
+Then, activate it.
+
+```
+source venv/bin/activate
+```
+
 1. **Install dependencies:**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 2. **Set up environment:**
+
    ```bash
    cp .env.example .env
    # Edit .env with your API keys and configuration
    ```
 
 3. **Run the server:**
+
    ```bash
    python run.py
    ```
@@ -39,33 +63,37 @@ AI-powered compliance analysis backend converted from TypeScript to Python using
 ## API Endpoints
 
 ### Health Check
+
 - `GET /api/health` - Service health status
 
-### Compliance Analysis
-- `POST /api/compliance/analyze` - Analyze feature for compliance requirements
-- `GET /api/compliance/history/{user_id}` - Get user's analysis history  
-- `GET /api/compliance/export/{user_id}` - Export analysis results as CSV
+### Github Compliance Analysis
+
+- `POST /api/github/analyse` - Analyze code for compliance requirements
+- `GET /api/github/analyse-pr` - Analyse a Github PR for compliance requirements
+
+### Chat Analysis
+
+- `POST /api/chat/message` - Analyse chat messages for any compliance requirements
+- `POST /api/chat/upload` - Analyse an uploaded document for any compliance requirements
 
 ## Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `PORT` | Server port | `8000` |
-| `HOST` | Server host | `0.0.0.0` |
-| `ENVIRONMENT` | Environment mode | `development` |
-| `ALLOWED_ORIGINS` | CORS allowed origins | `http://localhost:3000` |
-| `OPENAI_API_KEY` | OpenAI API key | Required for AI analysis |
-| `SUPABASE_URL` | Supabase project URL | Required for database |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service key | Required for database |
-| `MAX_FILE_SIZE_MB` | Max upload file size | `10` |
-| `MAX_FILES` | Max files per upload | `5` |
+| Variable                    | Description          | Default                  |
+| --------------------------- | -------------------- | ------------------------ |
+| `PORT`                      | Server port          | `8000`                   |
+| `HOST`                      | Server host          | `0.0.0.0`                |
+| `ALLOWED_ORIGINS`           | CORS allowed origins | `http://localhost:3000`  |
+| `OPENAI_API_KEY`            | OpenAI API key       | Required for AI analysis |
+| `SUPABASE_URL`              | Supabase project URL | Required for database    |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service key | Required for database    |
+| `HF_TOKEN`                  | HuggingFace token    | Required for AI          |
 
 ## File Upload Support
 
 The API supports uploading documents for analysis:
 
 - **PDF files** (.pdf)
-- **Word documents** (.docx, .doc)  
+- **Word documents** (.docx, .doc)
 - **Text files** (.txt)
 - **Markdown files** (.md)
 
@@ -112,6 +140,7 @@ python run.py
 ### API Documentation
 
 FastAPI automatically generates interactive API documentation:
+
 - Swagger UI: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 
@@ -120,7 +149,7 @@ FastAPI automatically generates interactive API documentation:
 This Python backend is a direct conversion of the original TypeScript/Express backend with the following improvements:
 
 - **Type Safety**: Pydantic models provide runtime type validation
-- **Auto Documentation**: FastAPI generates OpenAPI specs automatically  
+- **Auto Documentation**: FastAPI generates OpenAPI specs automatically
 - **Async Performance**: Native async/await throughout the stack
 - **Modern Python**: Uses latest Python features and best practices
 - **Error Handling**: Comprehensive exception handling and logging
