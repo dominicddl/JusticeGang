@@ -148,5 +148,5 @@ Thumbs.db
 #_pycache
 __pycache__/
 
-#_init
-__init__.py
+venv/
+

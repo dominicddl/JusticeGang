@@ -2,15 +2,20 @@ from huggingface_hub import login
 from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer,
-    BitsAndBytesConfig,
     TrainingArguments,
+    BitsAndBytesConfig,
 )
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from trl import SFTTrainer
 from datasets import load_dataset
 import torch
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
+
+hf_token = os.getenv("HF_TOKEN")
+login(token=hf_token)
 
 ###################################################################
 # 1. Model and Dataset Configuration
