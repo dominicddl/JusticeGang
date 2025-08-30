@@ -6,8 +6,8 @@ An AI-powered agentic application that utilizes LLM capabilities to flag feature
 
 This monorepo contains two main applications:
 
-- **`apps/web`** - Next.js frontend application with Supabase authentication
-- **`apps/agents`** - Express.js backend with LangChain-powered compliance analysis
+- **`app/`** - Next.js frontend application with Supabase authentication
+- **`backend_python`** - Express.js backend with LangChain-powered compliance analysis
 
 ## 🚀 Quick Start
 
