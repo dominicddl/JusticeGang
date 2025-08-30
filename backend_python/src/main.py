@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
-from src.routes import health, compliance
+from src.routes import health, compliance, chat, github
 
 # Load environment variables
 load_dotenv()
@@ -90,10 +90,15 @@ async def general_exception_handler(request: Request, exc: Exception):
     )
 
 
-# Include routers
-app.include_router(health.router, prefix="/api/health", tags=["health"])
-app.include_router(compliance.router, prefix="/api/compliance", tags=["compliance"])
+routers = [
+    (health.router, "/health", ["health"]),
+    (compliance.router, "/compliance", ["compliance"]),
+    (chat.router, "/chat", ["chat"]),
+    (github.router, "/github", ["github"]),
+]
 
+for router, path, tags in routers:
+    app.include_router(router, prefix=f"/api{path}", tags=tags)
 
 # 404 handler
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
@@ -111,6 +116,8 @@ if __name__ == "__main__":
     logger.info(f"🚀 Justice Gang Agents server starting on {host}:{port}")
     logger.info(f"📊 Health check: http://{host}:{port}/api/health")
     logger.info(f"🛡️  Compliance API: http://{host}:{port}/api/compliance")
+    logger.info(f"💬 Chat API: http://{host}:{port}/api/chat")
+    logger.info(f"🐙 GitHub API: http://{host}:{port}/api/github")
     
     uvicorn.run(
         "src.main:app",

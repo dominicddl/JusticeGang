@@ -1,0 +1,37 @@
+General Data Protection Regulation (GDPR) - EU
+
+Article 1: Subject-matter and objectives
+This Regulation lays down rules relating to the protection of natural persons with regard to the processing of personal data and rules relating to the free movement of personal data.
+
+Article 2: Material scope
+This Regulation applies to the processing of personal data wholly or partly by automated means and to the processing other than by automated means of personal data which form part of a filing system or are intended to form part of a filing system.
+
+Article 4: Definitions
+For the purposes of this Regulation:
+1. 'personal data' means any information relating to an identified or identifiable natural person ('data subject');
+2. 'processing' means any operation or set of operations which is performed on personal data or on sets of personal data;
+3. 'controller' means the natural or legal person, public authority, agency or other body which, alone or jointly with others, determines the purposes and means of the processing of personal data;
+
+Article 6: Lawfulness of processing
+Processing shall be lawful only if and to the extent that at least one of the following applies:
+(a) the data subject has given consent to the processing of his or her personal data for one or more specific purposes;
+(b) processing is necessary for the performance of a contract to which the data subject is party;
+(c) processing is necessary for compliance with a legal obligation to which the controller is subject;
+
+Article 7: Conditions for consent
+Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data.
+
+Article 12: Transparent information, communication and modalities for the exercise of the rights of the data subject
+The controller shall take appropriate measures to provide any information referred to in Articles 13 and 14 and any communication under Articles 15 to 22 and 34 relating to processing to the data subject in a concise, transparent, intelligible and easily accessible form, using clear and plain language.
+
+Article 17: Right to erasure ('right to be forgotten')
+The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay.
+
+Article 25: Data protection by design and by default
+Taking into account the state of the art, the cost of implementation and the nature, scope, context and purposes of processing as well as the risks of varying likelihood and severity for rights and freedoms of natural persons posed by the processing, the controller shall, both at the time of the determination of the means for processing and at the time of the processing itself, implement appropriate technical and organisational measures.
+
+Article 33: Notification of a personal data breach to the supervisory authority
+In the case of a personal data breach, the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority competent.
+
+Article 83: General conditions for imposing administrative fines
+Administrative fines shall be imposed for infringements of this Regulation. Each supervisory authority shall ensure that the imposition of administrative fines pursuant to this Article in respect of infringements of this Regulation referred to in paragraphs 4, 5 and 6 shall in each individual case be effective, proportionate and dissuasive.
