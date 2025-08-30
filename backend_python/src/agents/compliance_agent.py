@@ -9,7 +9,7 @@ from langchain.prompts import PromptTemplate
 from langchain.schema.output_parser import StrOutputParser
 from supabase import Client
 
-from src.types.compliance import (
+from src.schemas.compliance import (
     ComplianceAnalysisRequest,
     ComplianceAnalysisResult,
     AnalysisContext,

@@ -10,7 +10,7 @@ try:
     import PyPDF2
 except ImportError:
     PyPDF2 = None
-from src.types.compliance import KeyInformation
+from src.schemas.compliance import KeyInformation
 
 logger = logging.getLogger(__name__)
 

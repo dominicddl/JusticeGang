@@ -8,7 +8,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from src.agents.compliance_agent import ComplianceAgent
-from src.types.compliance import (
+from src.schemas.compliance import (
     ComplianceAnalysisRequest,
     ComplianceAnalysisResult,
     FeatureSubmission,

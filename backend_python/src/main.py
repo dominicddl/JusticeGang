@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
-from src.routes import health, compliance
+from routes import health, compliance
 
 # Load environment variables
 load_dotenv()

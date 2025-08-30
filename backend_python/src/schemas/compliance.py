@@ -97,7 +97,7 @@ class AgentState(BaseModel):
 
 
 class FeatureSubmissionValidation(BaseModel):
-    user_id: str = Field(..., regex=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", 
+    user_id: str = Field(..., pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", 
                          description="UUID of the user")
     jurisdiction: str = Field(..., min_length=2, description="Jurisdiction code")
     feature_name: str = Field(..., min_length=3, description="Feature name")

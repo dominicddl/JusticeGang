@@ -1,7 +1,7 @@
 import re
 from typing import Optional, List
 from pydantic import ValidationError
-from src.types.compliance import FeatureSubmissionValidation, FeatureCategory
+from src.schemas.compliance import FeatureSubmissionValidation, FeatureCategory
 
 
 SUPPORTED_JURISDICTIONS = [
