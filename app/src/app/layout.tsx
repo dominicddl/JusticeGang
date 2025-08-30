@@ -8,7 +8,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Justice Gang - AI-Powered Compliance Guardian",
-  description: "Automated AI-powered code reviewer for geo-specific compliance logic",
+  description:
+    "Automated AI-powered code reviewer for geo-specific compliance logic",
 };
 
 export default function RootLayout({
@@ -27,9 +28,7 @@ export default function RootLayout({
         >
           <div className="flex h-screen bg-background">
             <Navigation />
-            <main className="flex-1 overflow-auto">
-              {children}
-            </main>
+            <main className="flex-1 overflow-auto">{children}</main>
           </div>
         </ThemeProvider>
       </body>
