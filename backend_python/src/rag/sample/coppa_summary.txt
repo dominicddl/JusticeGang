@@ -1,0 +1,44 @@
+Children's Online Privacy Protection Act (COPPA) - United States
+
+Section 1302: Definitions
+In this chapter:
+(1) CHILD: The term "child" means an individual under the age of 13.
+(2) OPERATOR: The term "operator" means any person who operates a website located on the Internet or an online service and who collects or maintains personal information from or about the users of or visitors to such website or online service, or on whose behalf such information is collected or maintained.
+(3) PERSONAL INFORMATION: The term "personal information" means individually identifiable information about an individual collected online, including:
+(A) a first and last name;
+(B) a home or other physical address including street name and name of a city or town;
+(C) an e-mail address;
+(D) a telephone number;
+(E) a Social Security number;
+(F) any other identifier that the Commission determines permits the physical or online contacting of a specific individual;
+(G) information concerning the child or the parents of that child that the website collects online from the child and combines with an identifier described in this paragraph.
+
+Section 1303: Regulation of unfair or deceptive acts or practices in connection with the collection and use of personal information from and about children on the Internet
+(a) ACTS PROHIBITED: It is unlawful for an operator of a website or online service directed to children, or any operator that has actual knowledge that it is collecting personal information from a child, to collect personal information from a child in a manner that violates the regulations prescribed under subsection (b).
+
+(b) REGULATIONS: Not later than 1 year after the date of the enactment of this chapter, the Commission shall promulgate under section 553 of title 5, United States Code, regulations that:
+(1) require the operator of any website or online service directed to children that collects personal information from children or the operator of a website or online service that has actual knowledge that it is collecting personal information from a child:
+(A) to provide notice on the website of what information is collected from children by the operator, how the operator uses such information, and the operator's disclosure practices for such information;
+(B) to obtain verifiable parental consent for the collection, use, or disclosure of personal information from children;
+(C) to provide, upon request of a parent under this subparagraph whose child has provided personal information to a website or online service, upon proper identification of that parent, to such parent:
+(i) a description of the specific types of personal information collected from the child by that operator;
+(ii) the opportunity at any time to refuse to permit the operator's further use or maintenance in retrievable form, or future online collection, of personal information from that child;
+(iii) notwithstanding any other provision of law, a means that is reasonable under the circumstances for the parent to obtain any personal information collected from that child;
+(D) to provide a reasonable means for a parent to review the personal information collected from the child and to provide a reasonable means for the parent to refuse to permit its further use or maintenance in retrievable form;
+
+Section 1304: Safe harbors
+(a) GUIDELINES: An operator shall be deemed to be in compliance with the requirements of the regulations under section 1303(b) if the operator complies with guidelines issued under this section.
+(b) INCENTIVES: To encourage the development of technologies that will help parents control the collection of personal information from children, the Commission may approve certain technologies or programs as providing adequate safeguards for the online privacy of children under guidelines established pursuant to this section.
+
+Section 1305: Actions by States
+(a) IN GENERAL: In any case in which the attorney general of a State has reason to believe that an interest of the residents of that State has been or is threatened or adversely affected by the engagement of any person in a practice that violates any regulation of the Commission prescribed under section 1303(b), the State may bring a civil action on behalf of the residents of the State in a district court of the United States of appropriate jurisdiction to:
+(1) enjoin that practice;
+(2) enforce compliance with the regulation;
+(3) obtain damage, restitution, or other compensation on behalf of residents of the State;
+(4) obtain such other relief as the court may consider to be appropriate.
+
+Section 1306: Administration and applicability of chapter
+(a) IN GENERAL: Except as otherwise provided, this chapter shall be enforced by the Commission under the Federal Trade Commission Act (15 U.S.C. 41 et seq.).
+(b) PROVISIONS: Compliance with the regulations prescribed under section 1303(b) shall be enforced under:
+(1) section 8 of the Federal Deposit Insurance Act (12 U.S.C. 1818), in the case of:
+(A) national banks, and Federal branches and Federal agencies of foreign banks, by the Office of the Comptroller of the Currency;

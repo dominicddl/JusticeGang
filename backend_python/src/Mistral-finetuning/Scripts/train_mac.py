@@ -10,12 +10,46 @@ from datasets import load_dataset
 import torch
 import os
 import platform
+import gc
 from dotenv import load_dotenv
 
 load_dotenv()
 
 hf_token = os.getenv("HF_TOKEN")
 login(token=hf_token)
+
+###################################################################
+# MPS Memory Management Setup
+###################################################################
+def setup_mps_memory_management():
+    """Setup MPS memory management to prevent out of memory errors"""
+    if platform.system() == "Darwin" and torch.backends.mps.is_available():
+        # Set MPS memory fraction to use only 70% of available memory
+        # Note: The ratio should be between 0.0 and 1.0
+        os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.7"
+        
+        # Alternative: Disable the watermark entirely for more aggressive memory management
+        # os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.0"
+        
+        # Enable memory efficient attention if available
+        try:
+            torch.backends.mps.empty_cache()
+        except:
+            pass
+        
+        print("🧠 MPS memory management configured (70% watermark)")
+
+def clear_memory():
+    """Clear GPU/MPS memory and run garbage collection"""
+    if torch.backends.mps.is_available():
+        try:
+            torch.mps.empty_cache()
+        except:
+            pass
+    gc.collect()
+
+# Setup memory management
+setup_mps_memory_management()
 
 ###################################################################
 # Mac Detection and Device Setup
@@ -115,18 +149,34 @@ if platform.system() != "Darwin":
         print("Warning: prepare_model_for_kbit_training not available, continuing without it")
 
 ###################################################################
-# 5. Configure the LoRA Adapters
+# 5. Configure the LoRA Adapters (Memory Optimized)
 ###################################################################
+# Clear memory before creating PEFT model
+clear_memory()
+
+# Use smaller LoRA rank for memory efficiency on Mac
+if platform.system() == "Darwin":
+    lora_r = 8  # Smaller rank for less memory usage
+    lora_alpha = 16
+else:
+    lora_r = 16
+    lora_alpha = 32
+
 peft_config = LoraConfig(
-    r=16,
-    lora_alpha=32,
+    r=lora_r,
+    lora_alpha=lora_alpha,
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
     lora_dropout=0.05,
     bias="none",
     task_type="CAUSAL_LM",
 )
+
+print(f"Creating PEFT model with rank {lora_r}...")
 model = get_peft_model(model, peft_config)
 model.print_trainable_parameters()
+
+# Clear memory after model setup
+clear_memory()
 
 ###################################################################
 # 6. Load and Format the Dataset
@@ -156,16 +206,16 @@ os.makedirs(final_checkpoint_dir, exist_ok=True)
 
 # Adjust training arguments for Mac
 if platform.system() == "Darwin":
-    # Mac-optimized settings
+    # Mac-optimized settings with aggressive memory management
     training_arguments = TrainingArguments(
         output_dir=output_dir,
-        per_device_train_batch_size=2,  # Smaller batch size for Mac
-        gradient_accumulation_steps=4,  # Increase to maintain effective batch size
+        per_device_train_batch_size=1,  # Very small batch size for memory efficiency
+        gradient_accumulation_steps=8,  # Increase to maintain effective batch size
         optim="adamw_torch",  # Use torch optimizers on Mac
         learning_rate=2e-4,
         lr_scheduler_type="cosine",
         save_strategy="epoch",
-        logging_steps=10,
+        logging_steps=5,  # More frequent logging
         num_train_epochs=3,
         fp16=False,  # Disable fp16 on Mac
         bf16=False,  # Disable bf16 on Mac
@@ -174,6 +224,12 @@ if platform.system() == "Darwin":
         eval_strategy="epoch",
         dataloader_pin_memory=False,  # Disable for MPS
         remove_unused_columns=False,
+        dataloader_num_workers=0,  # Disable multiprocessing for MPS
+        save_steps=500,  # Save more frequently
+        eval_steps=500,
+        max_grad_norm=1.0,  # Gradient clipping for stability
+        warmup_steps=100,
+        weight_decay=0.01,
     )
 else:
     # Original settings for other platforms
@@ -194,9 +250,16 @@ else:
     )
 
 ###################################################################
-# 8. Initialize the Trainer
+# 8. Initialize the Trainer (Memory Optimized)
 ###################################################################
 print("Initializing trainer...")
+
+# Clear memory before initializing trainer
+clear_memory()
+
+# Use even smaller max sequence length for Mac
+max_seq_len = 256 if platform.system() == "Darwin" else 512
+
 trainer = SFTTrainer(
     model=model,
     args=training_arguments,
@@ -204,7 +267,8 @@ trainer = SFTTrainer(
     eval_dataset=dataset["validation"],
     formatting_func=formatting_func,
     tokenizer=tokenizer,
-    max_seq_length=512,  # Limit sequence length for memory efficiency
+    max_seq_length=max_seq_len,  # Smaller sequence length for Mac
+    packing=False,  # Disable packing for memory efficiency
 )
 
 ###################################################################
@@ -215,14 +279,50 @@ print(f"Platform: {platform.system()}")
 print(f"Device: {device}")
 print(f"Compute dtype: {compute_dtype}")
 print(f"FP16: {use_fp16}")
+print(f"Max sequence length: {max_seq_len}")
+print(f"LoRA rank: {lora_r}")
 
-trainer.train()
-print("Training finished.")
+if platform.system() == "Darwin":
+    print("🍎 Mac Memory Optimizations:")
+    print("   - Batch size: 1")
+    print("   - Gradient accumulation: 8")
+    print("   - Sequence length: 256")
+    print("   - LoRA rank: 8")
+    print("   - MPS memory limit: 70%")
+
+# Clear memory before training
+clear_memory()
+
+try:
+    trainer.train()
+    print("Training finished.")
+except RuntimeError as e:
+    if "out of memory" in str(e).lower():
+        print(f"❌ Out of memory error: {e}")
+        print("\n🔧 Try these solutions:")
+        print("1. Reduce batch size further (set per_device_train_batch_size=1)")
+        print("2. Increase gradient accumulation steps")
+        print("3. Use smaller sequence length (max_seq_length=128)")
+        print("4. Use smaller LoRA rank (r=4)")
+        print("5. Close other applications to free memory")
+        print("6. Restart Python to clear memory leaks")
+        raise
+    else:
+        raise
 
 ###################################################################
 # 10. SAVE THE TRAINED ADAPTERS
 ###################################################################
 print("Saving final adapter weights...")
+
+# Clear memory before saving
+clear_memory()
+
 trainer.model.save_pretrained(final_checkpoint_dir) 
 tokenizer.save_pretrained(final_checkpoint_dir)
-print(f"Training complete! Adapters saved to '{final_checkpoint_dir}'")
+
+# Final memory cleanup
+clear_memory()
+
+print(f"✅ Training complete! Adapters saved to '{final_checkpoint_dir}'")
+print("🧠 Memory cleared and cleanup completed")
