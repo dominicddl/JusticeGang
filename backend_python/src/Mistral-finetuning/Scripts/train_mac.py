@@ -24,8 +24,12 @@ login(token=hf_token)
 def setup_mps_memory_management():
     """Setup MPS memory management to prevent out of memory errors"""
     if platform.system() == "Darwin" and torch.backends.mps.is_available():
-        # Set MPS memory fraction to use only 85% of available memory
-        os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.85"
+        # Set MPS memory fraction to use only 70% of available memory
+        # Note: The ratio should be between 0.0 and 1.0
+        os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.7"
+        
+        # Alternative: Disable the watermark entirely for more aggressive memory management
+        # os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.0"
         
         # Enable memory efficient attention if available
         try:
@@ -33,12 +37,15 @@ def setup_mps_memory_management():
         except:
             pass
         
-        print("🧠 MPS memory management configured")
+        print("🧠 MPS memory management configured (70% watermark)")
 
 def clear_memory():
     """Clear GPU/MPS memory and run garbage collection"""
     if torch.backends.mps.is_available():
-        torch.mps.empty_cache()
+        try:
+            torch.mps.empty_cache()
+        except:
+            pass
     gc.collect()
 
 # Setup memory management
@@ -281,7 +288,7 @@ if platform.system() == "Darwin":
     print("   - Gradient accumulation: 8")
     print("   - Sequence length: 256")
     print("   - LoRA rank: 8")
-    print("   - MPS memory limit: 85%")
+    print("   - MPS memory limit: 70%")
 
 # Clear memory before training
 clear_memory()
