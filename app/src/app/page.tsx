@@ -1,105 +1,158 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
-import { 
-  MapPin, 
-  Bell, 
-  TrendingUp, 
-  Shield, 
-  Clock, 
+import { useEffect, useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import {
+  MapPin,
+  Bell,
+  TrendingUp,
+  Shield,
+  Clock,
   AlertTriangle,
   CheckCircle,
   XCircle,
   FolderGit2,
   BarChart3,
   Plus,
-  ExternalLink
-} from "lucide-react"
+  ExternalLink,
+} from "lucide-react";
+import { authHelpers, UserProfile } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 
 interface ComplianceReview {
-  id: string
-  feature: string
-  service: string
-  timeAgo: string
-  status: 'needs_review' | 'compliant' | 'non_compliant'
-  confidence: number
+  id: string;
+  feature: string;
+  service: string;
+  timeAgo: string;
+  status: "needs_review" | "compliant" | "non_compliant";
+  confidence: number;
 }
 
 const mockReviews: ComplianceReview[] = [
   {
-    id: '1',
-    feature: 'User Location Tracking',
-    service: 'mobile-app',
-    timeAgo: '5 min ago',
-    status: 'needs_review',
-    confidence: 87
+    id: "1",
+    feature: "User Location Tracking",
+    service: "mobile-app",
+    timeAgo: "5 min ago",
+    status: "needs_review",
+    confidence: 87,
   },
   {
-    id: '2',
-    feature: 'Payment Gateway',
-    service: 'web-platform',
-    timeAgo: '1 hour ago',
-    status: 'compliant',
-    confidence: 95
+    id: "2",
+    feature: "Payment Gateway",
+    service: "web-platform",
+    timeAgo: "1 hour ago",
+    status: "compliant",
+    confidence: 95,
   },
   {
-    id: '3',
-    feature: 'Age Verification',
-    service: 'user-service',
-    timeAgo: '2 hours ago',
-    status: 'non_compliant',
-    confidence: 92
+    id: "3",
+    feature: "Age Verification",
+    service: "user-service",
+    timeAgo: "2 hours ago",
+    status: "non_compliant",
+    confidence: 92,
   },
   {
-    id: '4',
-    feature: 'Data Export',
-    service: 'api-gateway',
-    timeAgo: '3 hours ago',
-    status: 'compliant',
-    confidence: 89
-  }
-]
+    id: "4",
+    feature: "Data Export",
+    service: "api-gateway",
+    timeAgo: "3 hours ago",
+    status: "compliant",
+    confidence: 89,
+  },
+];
 
-const getStatusIcon = (status: ComplianceReview['status']) => {
+const getStatusIcon = (status: ComplianceReview["status"]) => {
   switch (status) {
-    case 'compliant':
-      return <CheckCircle className="h-4 w-4 text-green-600" />
-    case 'non_compliant':
-      return <XCircle className="h-4 w-4 text-red-600" />
-    case 'needs_review':
-      return <AlertTriangle className="h-4 w-4 text-yellow-600" />
+    case "compliant":
+      return <CheckCircle className="h-4 w-4 text-green-600" />;
+    case "non_compliant":
+      return <XCircle className="h-4 w-4 text-red-600" />;
+    case "needs_review":
+      return <AlertTriangle className="h-4 w-4 text-yellow-600" />;
   }
-}
+};
 
-const getStatusColor = (status: ComplianceReview['status']) => {
+const getStatusColor = (status: ComplianceReview["status"]) => {
   switch (status) {
-    case 'compliant':
-      return 'bg-green-100 text-green-800'
-    case 'non_compliant':
-      return 'bg-red-100 text-red-800'
-    case 'needs_review':
-      return 'bg-yellow-100 text-yellow-800'
+    case "compliant":
+      return "bg-green-100 text-green-800";
+    case "non_compliant":
+      return "bg-red-100 text-red-800";
+    case "needs_review":
+      return "bg-yellow-100 text-yellow-800";
   }
-}
+};
 
-const getStatusText = (status: ComplianceReview['status']) => {
+const getStatusText = (status: ComplianceReview["status"]) => {
   switch (status) {
-    case 'compliant':
-      return 'Compliant'
-    case 'non_compliant':
-      return 'Non-Compliant'
-    case 'needs_review':
-      return 'Needs Review'
+    case "compliant":
+      return "Compliant";
+    case "non_compliant":
+      return "Non-Compliant";
+    case "needs_review":
+      return "Needs Review";
   }
-}
+};
 
 export default function Dashboard() {
-  const [userLocation] = useState("San Francisco, United States")
-  const [lastScan] = useState("2 minutes ago")
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [lastScan] = useState("2 minutes ago");
+  const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    async function checkSessionAndLoadProfile() {
+      try {
+        const user = await authHelpers.getCurrentUser();
+        if (!user) {
+          router.push("/login");
+          return;
+        }
+
+        const profile = await authHelpers.getUserProfile(user.id);
+        if (!profile) {
+          router.push("/login");
+          return;
+        }
+
+        setUserProfile(profile);
+      } catch (error) {
+        console.error("Error loading user data:", error);
+        router.push("/login");
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    checkSessionAndLoadProfile();
+  }, [router]);
+
+  if (isLoading) {
+    return (
+      <div className="flex-1 bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <span className="text-white font-bold text-lg">J</span>
+          </div>
+          <p className="text-gray-600">Loading your dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!userProfile) {
+    return null; // Will redirect to login
+  }
 
   return (
     <div className="flex-1 bg-gray-50">
@@ -107,10 +160,12 @@ export default function Dashboard() {
       <div className="bg-white border-b border-gray-200 px-8 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold text-gray-900">Justice Gang Dashboard</h1>
+            <h1 className="text-2xl font-bold text-gray-900">
+              Justice Gang Dashboard
+            </h1>
             <div className="flex items-center space-x-2 text-gray-600">
               <MapPin className="h-4 w-4" />
-              <span>{userLocation}</span>
+              <span>{userProfile.jurisdiction}</span>
             </div>
           </div>
           <div className="flex items-center space-x-4">
@@ -121,8 +176,10 @@ export default function Dashboard() {
             <div className="flex items-center space-x-3">
               <div className="h-8 w-8 bg-gray-300 rounded-full"></div>
               <div>
-                <p className="text-sm font-medium text-gray-900">Alex Chen</p>
-                <p className="text-xs text-gray-500">test@test</p>
+                <p className="text-sm font-medium text-gray-900">
+                  {userProfile.full_name || userProfile.email.split("@")[0]}
+                </p>
+                <p className="text-xs text-gray-500">{userProfile.email}</p>
               </div>
               <Button variant="ghost" size="icon">
                 <ExternalLink className="h-4 w-4" />
@@ -131,7 +188,8 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="mt-2 text-sm text-gray-600">
-          Last scan completed <span className="font-medium">{lastScan}</span>
+          Last scan completed <span className="font-medium">{lastScan}</span> •{" "}
+          {userProfile.credits} credits remaining
         </div>
       </div>
 
@@ -139,8 +197,15 @@ export default function Dashboard() {
       <div className="p-8">
         {/* Welcome Section */}
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Welcome back, Alex!</h2>
-          <p className="text-lg text-gray-600">Here's your geo-compliance overview for today.</p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">
+            Welcome back,{" "}
+            {userProfile.full_name?.split(" ")[0] ||
+              userProfile.email.split("@")[0]}
+            !
+          </h2>
+          <p className="text-lg text-gray-600">
+            Here's your geo-compliance overview for {userProfile.jurisdiction}.
+          </p>
         </div>
 
         {/* Summary Cards */}
@@ -209,24 +274,30 @@ export default function Dashboard() {
           <Card>
             <CardHeader>
               <CardTitle>Compliance Trends</CardTitle>
-              <CardDescription>Monthly compliance rate analysis</CardDescription>
+              <CardDescription>
+                Monthly compliance rate analysis
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {['January', 'February', 'March', 'April', 'May', 'June'].map((month, index) => (
-                  <div key={month} className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="font-medium">{month}</span>
-                      <span className="text-gray-500">94% Compliant, 6% Flagged</span>
+                {["January", "February", "March", "April", "May", "June"].map(
+                  (month, index) => (
+                    <div key={month} className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="font-medium">{month}</span>
+                        <span className="text-gray-500">
+                          94% Compliant, 6% Flagged
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div
+                          className="bg-green-500 h-2 rounded-full"
+                          style={{ width: "94%" }}
+                        ></div>
+                      </div>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-green-500 h-2 rounded-full" 
-                        style={{ width: '94%' }}
-                      ></div>
-                    </div>
-                  </div>
-                ))}
+                  )
+                )}
                 <div className="flex space-x-4 text-xs">
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 bg-green-500 rounded"></div>
@@ -250,11 +321,16 @@ export default function Dashboard() {
             <CardContent>
               <div className="space-y-4">
                 {mockReviews.map((review) => (
-                  <div key={review.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50">
+                  <div
+                    key={review.id}
+                    className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50"
+                  >
                     {getStatusIcon(review.status)}
                     <div className="flex-1">
                       <div className="flex items-center space-x-2">
-                        <span className="font-medium text-sm">{review.feature}</span>
+                        <span className="font-medium text-sm">
+                          {review.feature}
+                        </span>
                         <Badge variant="outline" className="text-xs">
                           {review.service}
                         </Badge>
@@ -300,5 +376,5 @@ export default function Dashboard() {
         </Card>
       </div>
     </div>
-  )
+  );
 }
