@@ -70,51 +70,24 @@ class UserLocationProcessor:
             
         return processed_data
     
-    def share_data_with_partners(self, user_data: Dict, partner_countries: List[str]) -> bool:
-        """
-        Shares user data with international partners.
-        
-        COMPLIANCE NOTE: Cross-border data transfers may require:
-        - Adequacy decisions or Standard Contractual Clauses (GDPR)
-        - Data Processing Agreements (various jurisdictions)
-        - User consent for international transfers
-        - Compliance with data localization laws
-        """
-        user_country = user_data.get('location', {}).get('country')
-        
-        # Check if cross-border transfer is allowed
-        for partner_country in partner_countries:
-            if not self._is_transfer_allowed(user_country, partner_country):
-                return False
-                
-        # Log the transfer for audit purposes
-        self._log_data_transfer(user_data['user_id'], partner_countries)
-        
-        return True
-    
     def _get_gps_coordinates(self, ip_address: str) -> Dict:
         """Extract GPS coordinates from IP address."""
-        # Simulated GPS extraction
         return {'lat': 37.7749, 'lng': -122.4194}
     
     def _detect_country(self, ip_address: str) -> str:
         """Detect country from IP address."""
-        # Simulated country detection
         return 'US'
     
     def _detect_region(self, ip_address: str) -> str:
         """Detect region/state from IP address.""" 
-        # Simulated region detection
         return 'California'
     
     def _store_location_data(self, location_data: Dict) -> None:
         """Store location data with appropriate retention policies."""
-        # This would store data - may need compliance with data retention laws
         pass
     
     def _apply_minor_protections(self, user_data: Dict) -> Dict:
         """Apply special protections for minor users."""
-        # Remove sensitive data for minors
         user_data['marketing_consent'] = False
         user_data['data_sharing_allowed'] = False
         return user_data
@@ -124,27 +97,6 @@ class UserLocationProcessor:
         user_data['data_localization_required'] = True
         user_data['allowed_storage_regions'] = [country]
         return user_data
-    
-    def _is_transfer_allowed(self, from_country: str, to_country: str) -> bool:
-        """Check if data transfer between countries is allowed."""
-        # Simplified transfer rules
-        restricted_pairs = [
-            ('EU', 'US'),  # Requires Privacy Shield or SCCs
-            ('CN', 'US'),  # Data localization laws
-            ('RU', 'US'),  # Data localization laws
-        ]
-        return (from_country, to_country) not in restricted_pairs
-    
-    def _log_data_transfer(self, user_id: str, partner_countries: List[str]) -> None:
-        """Log data transfer for compliance auditing."""
-        transfer_log = {
-            'user_id': user_id,
-            'partner_countries': partner_countries,
-            'timestamp': datetime.now().isoformat(),
-            'compliance_check': 'passed'
-        }
-        # This would be logged for audit purposes
-        pass
 
 # Example usage that demonstrates compliance-sensitive operations
 def main():
@@ -164,12 +116,10 @@ def main():
     
     processed_data = processor.process_personal_data(user_data)
     
-    # Attempt cross-border data sharing (may require additional consent)
-    partner_countries = ['US', 'SG', 'AU']
-    transfer_allowed = processor.share_data_with_partners(processed_data, partner_countries)
-    
-    print(f"Data processing completed. Cross-border transfer allowed: {transfer_allowed}")
+    print(f"Data processing completed for user in {user_data['location']['country']}")
 
 if __name__ == "__main__":
     main()
-# Additional compliance test
+
+# Additional test to trigger workflow again
+print("Testing GitHub Actions compliance analysis workflow...")
