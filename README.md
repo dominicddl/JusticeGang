@@ -9,6 +9,8 @@ This monorepo contains two main applications:
 - **`app/`** - Next.js frontend application with Supabase authentication
 - **`backend_python`** - Express.js backend with LangChain-powered compliance analysis
 
+An example of the output can be seen at `/sample.csv`
+
 ## 🚀 Quick Start
 
 ### Prerequisites
