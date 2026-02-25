@@ -7,11 +7,12 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from supabase import create_client
 
 from src.routes import health, compliance, chat, github
 
 # Load environment variables
-load_dotenv()
+load_dotenv("backend_python/.env")
 
 # Configure logging
 logging.basicConfig(
